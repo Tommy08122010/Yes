@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng 8/3</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff6fa5,#ffb6d9);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.scene{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fade 1s;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;ackground:white;
+color:#ff4da6;
+font-size:18px;
+cursor:pointer;
+margin-top:25px;
+}
+
+h1,h2{
+max-width:600px;
+}
+
+img{
+max-width:320px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.flower{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+.hearts{
+position:fixed;
+font-size:24px;
+animation:fly 2s linear forwards;
+}
+
+@keyframes fly{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-300px);opacity:0;}
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="scene active" id="s1">
+<h1 id="typing"></h1>
+<button onclick="next()">Bắt đầu ✨</button>
+</div>
+
+<div class="scene" id="s2">
+<h2>Cảm ơn vì luôn mang lại nụ cười</h2>
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+<button onclick="next()">Tiếp tục</button>
+</div>
+
+<div class="scene" id="s3">
+<h2>Bạn đoán xem người đặc biệt đó là ai?</h2>
+
+<button onclick="heart()">Mẹ</button>
+<button onclick="heart()">Bạn</button>
+<button onclick="heart()">Người tuyệt vời</button>
+
+</div>
+
+<div class="scene" id="s4">
+<h1>Chính là bạn ❤️</h1>
+
+<h2>
+Chúc bạn một ngày 8/3 thật hạnh phúc,  
+luôn xinh đẹp và luôn mỉm cười.
+</h2>
+
+<button onclick="next()">Nhận QR</button>
+
+</div>
+
+<div class="scene" id="s5">
+
+<h2>Quét QR để mở lời chúc này</h2>
+
+<img id="qr">
+
+<p>Gửi cho người bạn muốn chúc 💌</p>
+
+</div>
+
+<script>
+
+let c=1
+
+function next(){
+document.getElementById("s"+c).classList.remove("active")
+c++
+document.getElementById("s"+c).classList.add("active")
+}
+
+function heart(){
+
+for(let i=0;i<10;i++){
+let h=document.createElement("div")
+h.innerHTML="❤️"
+h.className="hearts"
+h.style.left=Math.random()*100+"vw"
+h.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),2000)
+}
+
+next()
+}
+
+let text="Ngày 8/3 là một ngày đặc biệt... nhưng có một người còn đặc biệt hơn."
+let i=0
+
+function type(){
+
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i)
+
+i++
+setTimeout(type,40)
+}
+
+}
+
+type()
+
+setInterval(()=>{
+
+let f=document.createElement("div")
+
+f.className="flower"
+
+f.innerHTML="🌸"
+
+f.style.left=Math.random()*100+"vw"
+
+f.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),6000)
+
+},300)
+
+let link=window.location.href
+
+document.getElementById("qr").src=
+"https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+link
+
+</script>
+
+</body>
+</html>
